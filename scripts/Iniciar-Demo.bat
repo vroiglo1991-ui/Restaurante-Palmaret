@@ -14,7 +14,7 @@ echo  Abriendo navegador automaticamente...
 echo  (Manten esta ventana abierta mientras uses la web)
 echo.
 
-cd /d "%~dp0"
+cd /d "%~dp0.."
 
 :: Abre el navegador tras 1.5 segundos cuando el servidor ya este escuchando
 start /b cmd /c "timeout /t 2 /nobreak >nul & start http://localhost:8080 & timeout /t 1 /nobreak >nul & start http://localhost:8080/admin.html"

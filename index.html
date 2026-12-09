@@ -6,9 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Restaurante El Palmaret | Arroces a Leña y Tapas en Valencia</title>
   <meta name="description"
-    content="Restaurante El Palmaret en Carpesa (Valencia). Paellas y arroces a leña, carnes a la brasa, tapeo de autor y menú para deportistas. ¡Reserva mesa online!">
-  <meta name="keywords"
-    content="restaurante en Carpesa, restaurante huerta valenciana, paella a la leña Valencia, restaurante deportivo Valencia, arroces a leña, tapas de autor, comer en Valencia con terraza, tercer tiempo gastronómico">
+    content="Restaurante El Palmaret en Carpesa (Valencia), abierto a todo el público. Paellas y arroces a leña, brasas, almuerzos, comidas de empresa y Menús de Navidad desde 48€.">
   <meta name="author" content="El Palmaret">
   <meta name="publisher" content="Restaurante El Palmaret">
   <meta name="geo.region" content="ES-VC">
@@ -55,7 +53,8 @@
         "name": "Restaurante El Palmaret",
         "alternateName": ["El Palmaret", "El Palmaret Restaurante y Arrocería", "Restaurante El Palmaret Valencia"],
         "url": "https://elpalmaret.com/",
-        "logo": "https://elpalmaret.com/assets/img/logopng.png",
+        "logo": "https://elpalmaret.com/assets/img/logo-palmaret.webp",
+        "email": "restaurante@elpalmaret.com",
         "image": [
           "https://elpalmaret.com/assets/img/og-image.jpg",
           "https://elpalmaret.com/assets/img/paellajpg.webp",
@@ -113,7 +112,7 @@
             "closes": "16:00"
           }
         ],
-        "hasMenu": "https://elpalmaret.com/#carta",
+        "hasMenu": "https://elpalmaret.com/carta.html",
         "acceptsReservations": "https://booking.qamarero.com/new-reservation/restaurante-el-palmaret",
         "potentialAction": {
           "@type": "ReserveAction",
@@ -146,6 +145,52 @@
         "publisher": {
           "@id": "https://elpalmaret.com/#restaurant"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://elpalmaret.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Hace falta ser socio del club para comer o cenar en El Palmaret?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, Restaurante El Palmaret en Carpesa está abierto a todo el público. Puedes venir a almorzar, disfrutar de una paella a leña, cenar en nuestra terraza o celebrar eventos sin necesidad de ser socio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo reservo los Menús de Navidad o una comida de empresa en Valencia?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Disponemos de Menú de Navidad clásico (48€, o 59€ con bebida y café), Opción Vegetariana (48€/59€) y Menú Infantil (22€/25€). Puedes reservar para empresas, grupos o familias directamente por WhatsApp al 633 960 373 o mediante reserva online."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hay que encargar las paellas y arroces a leña con antelación?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La Paella Valenciana, el Arroz de Bogavante, el Arroz de Carabineros y el Chuletón de vaca frisona (1kg) se preparan por encargo (mínimo 2 personas en arroces). Recomendamos reservar con antelación por WhatsApp o web."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuál es el horario de desayunos, almuerzos y comidas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Abrimos de lunes a sábado de 8:00 a 00:00 y domingos de 8:00 a 16:00, con servicio continuo desde desayunos y l'esmorzaret valenciano hasta comidas, cenas de equipo y celebraciones."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Tenéis aparcamiento y terraza en Carpesa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, estamos ubicados en el Camino Viejo de Carpesa a Moncada s/n (46025 Carpesa, Valencia), a 10 minutos del centro de Valencia, con fácil aparcamiento, amplio jardín y terraza al aire libre."
+            }
+          }
+        ]
       }
     ]
   }
@@ -158,15 +203,16 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="icon" type="image/png" href="assets/img/logojpg.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/carta-viewer.css">
-  <link rel="stylesheet" href="assets/css/reserva.css">
+  <link rel="stylesheet" href="assets/css/reserva.css?v=20261209c">
   <link rel="stylesheet" href="assets/css/footer.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
-  <link rel="stylesheet" href="assets/css/cms-components.css">
+  <link rel="stylesheet" href="assets/css/cms-components.css?v=20261209b">
+  <link rel="stylesheet" href="assets/css/secciones-growth.css?v=20261209b">
 
   <!-- Tally Forms SDK (Modal interactivo embebido para eventos y reservas) -->
   <script async src="https://tally.so/widgets/embed.js"></script>
@@ -182,15 +228,23 @@
   </div>
 
   <!-- ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  CMS · POP-UP EVENTO ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  -->
-  <div id="cms-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="cms-popup-title-el" aria-hidden="true">
+  <div id="cms-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="cms-popup-title-el" aria-hidden="true" tabindex="-1">
     <div id="cms-popup">
       <button id="cms-popup-close" aria-label="Cerrar">&times;</button>
-      <span class="cms-popup-badge" id="cms-popup-badge">Evento especial</span>
-      <div class="cms-popup-icon-wrap" id="cms-popup-icon-wrap" aria-hidden="true"></div>
-      <h2 class="cms-popup-title" id="cms-popup-title-el">Próximo Evento</h2>
-      <p class="cms-popup-desc" id="cms-popup-desc"></p>
-      <a class="cms-popup-btn" id="cms-popup-btn" href="#" target="_blank" rel="noopener">Más información</a>
-      <span class="cms-popup-skip" id="cms-popup-skip" role="button" tabindex="0">No me interesa por ahora</span>
+      <div class="cms-popup-layout">
+        <div class="cms-popup-poster-wrap" id="cms-popup-poster-wrap" style="display:none;">
+          <img id="cms-popup-poster" src="" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="cms-popup-body">
+          <span class="cms-popup-badge" id="cms-popup-badge">Evento especial</span>
+          <div class="cms-popup-icon-wrap" id="cms-popup-icon-wrap" aria-hidden="true"></div>
+          <h2 class="cms-popup-title" id="cms-popup-title-el">Próximo Evento</h2>
+          <p class="cms-popup-desc" id="cms-popup-desc"></p>
+          <a class="cms-popup-btn" id="cms-popup-btn" href="#" target="_blank" rel="noopener">Más información</a>
+          <a class="cms-popup-more" id="cms-popup-more" href="eventos.html" style="display:none;">Ver detalles del evento →</a>
+          <span class="cms-popup-skip" id="cms-popup-skip" role="button" tabindex="0">Me lo pienso</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -204,7 +258,7 @@
 
   <!-- ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  LOADER ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  -->
   <div id="loader" class="loader" aria-hidden="true">
-    <img src="assets/img/logopng.png" alt="El Palmaret" class="loader-logo" width="160" height="160">
+    <img src="assets/img/logo-palmaret.webp" alt="El Palmaret" class="loader-logo" width="160" height="80">
   </div>
 
   <!-- ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  CURSOR ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  -->
@@ -215,7 +269,7 @@
   <header>
     <nav id="nav" aria-label="Navegación principal">
       <a href="#home" class="nl" id="navLogoLink" aria-label="El Palmaret - Inicio">
-        <img src="assets/img/logopng.png" alt="Restaurante El Palmaret" width="100" height="100" style="height: 100px; width: auto; display: block;">
+        <img src="assets/img/logo-palmaret.webp" alt="Restaurante El Palmaret" width="200" height="100" style="height: 100px; width: auto; display: block;">
       </a>
       <button class="hamburger" id="hamburger" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navMenu">
         <svg class="icon-hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -227,10 +281,9 @@
         </svg>
       </button>
       <ul id="navMenu">
-        <li class="nav-mobile-home"><a href="#home" id="navHomeLink">Inicio</a></li>
         <li><a href="#experiencia" id="navExpLink">Experiencia</a></li>
-        <li><a href="#galeria" id="navGalLink">Galería</a></li>
-        <li><a href="#carta" id="navCartaBtn">Carta</a></li>
+        <li><a href="carta.html" id="navCartaBtn">Carta</a></li>
+        <li><a href="eventos.html" id="navEventosLink">Eventos</a></li>
         <li><a href="#reserva" id="navReservaLink" class="ncta">Reservar</a></li>
         <li class="mobile-languages" style="margin-top: 25px; border-top: 1px solid rgba(237,232,213,0.1); padding-top: 20px;">
           <div class="lang-switch-mobile" style="display: flex; gap: 15px; justify-content: center;">
@@ -263,92 +316,9 @@
           <p class="hdes" style="margin-left:auto; margin-right:auto;">El punto de encuentro donde cada momento se celebra con sabor.</p>
           <div class="hact" style="justify-content:center;">
             <a href="#reserva" class="bp">Reservar mesa</a>
-            <a href="#carta" class="bg" id="heroCartaBtn">Ver carta →</a>
+            <a href="carta.html" class="bg" id="heroCartaBtn">Ver carta →</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  TICKER ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  -->
-    <div class="tkw" aria-hidden="true">
-      <div class="tkt">
-        <span class="tki">Desayunos <span class="tkd"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:middle;opacity:.55">
-              <circle cx="12" cy="12" r="5" />
-              <path
-                d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-            </svg></span></span>
-        <span class="tki">Tapeo de autor <span class="tkd"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:middle;opacity:.55">
-              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
-              <path d="M7 2v20" />
-              <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7" />
-            </svg></span></span>
-        <span class="tki">Arroces a leña <span class="tkd"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:middle;opacity:.55">
-              <path
-                d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
-            </svg></span></span>
-        <span class="tki">La brasa del tercer tiempo <span class="tkd"><svg width="11" height="11" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              style="vertical-align:middle;opacity:.55">
-              <path
-                d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
-            </svg></span></span>
-        <span class="tki">Menú deportistas <span class="tkd"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:middle;opacity:.55">
-              <path
-                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
-            </svg></span></span>
-        <span class="tki">Cenas de equipo <span class="tkd"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:middle;opacity:.55">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg></span></span>
-        <span class="tki">Postres caseros <span class="tkd"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:middle;opacity:.55">
-              <path
-                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
-            </svg></span></span>
-        <span class="tki">Healthy performance <span class="tkd"><svg width="11" height="11" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              style="vertical-align:middle;opacity:.55">
-              <path
-                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
-            </svg></span></span>
-      </div>
-    </div>
-
-    <!-- ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  CMS · EL PLATO DEL DÍA ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  -->
-    <section class="cms-plato-section" id="cms-plato-dia-section" style="display:none;" aria-label="El Plato del Día">
-      <div class="cms-plato-container">
-        <div class="cms-plato-card">
-          <div class="cms-plato-header">
-            <div class="cms-plato-badge">
-              <span class="cms-plato-dot" aria-hidden="true"></span>
-              <span id="cms-plato-eyebrow">EL PLATO DEL DÍA · HOY</span>
-            </div>
-            <div class="cms-plato-tag" id="cms-plato-tag">A la leña · Tradición</div>
-          </div>
-          <div class="cms-plato-content">
-            <div class="cms-plato-main">
-              <h2 class="cms-plato-title" id="cms-plato-title">Arroz meloso de pato y setas a leña</h2>
-              <p class="cms-plato-desc" id="cms-plato-desc">Elaborado con arroz bomba D.O. Valencia y leña de naranjo.</p>
-              <div class="cms-plato-meta" id="cms-plato-meta">Disponible en servicio de mediodía</div>
-            </div>
-            <div class="cms-plato-side">
-              <div class="cms-plato-price" id="cms-plato-price">14,50€ <small>/ ración</small></div>
-              <div class="cms-plato-actions">
-                <a href="#reserva" class="bp">Reservar mesa</a>
-                <a href="#" class="cms-plato-ig-btn" id="cms-plato-ig-btn" target="_blank" rel="noopener" style="display:none;" aria-label="Ver en Instagram">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                  <span>Ver en Instagram</span>
-                </a>
-              </div>
-            </div>
-          </div>
+          <p class="hero-public-note">Abierto a todo el público (no hace falta ser socio) · Parking fácil · Comidas de empresa y grupos</p>
         </div>
       </div>
     </section>
@@ -388,7 +358,7 @@
             </div>
             <!-- Imagen 3: Paella leña -->
             <div class="g-item">
-              <img loading="lazy" decoding="async" src="assets/img/paellaleñajpg.webp" alt="Paella valenciana tradicional a leña" class="g-item-img" width="300" height="400">
+              <img loading="lazy" decoding="async" src="assets/img/paella-lena.webp" alt="Paella valenciana tradicional a leña" class="g-item-img" width="300" height="400">
               <div class="g-item-num">03</div>
               <div class="g-item-label">
                 <span class="g-item-cat">Arroces</span>
@@ -640,87 +610,6 @@
       </div>
     </section>
 
-    <!-- ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  CARTA PREMIUM (VISOR PDF) ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  -->
-    <section class="carta-premium" id="carta" aria-labelledby="carta-title">
-      <div class="carta-premium-glow"></div>
-      <div class="carta-premium-inner">
-        <div class="rv">
-          <div class="ey" style="justify-content:center">Nuestra carta</div>
-          <h2 class="st" id="carta-title">Tradición valenciana <br> <em>con técnica de vanguardia</em></h2>
-        </div>
-        <p class="carta-premium-desc rv d1">Platos diseñados para compartir. Producto de proximidad, respeto por la temporada y el toque técnico de nuestro equipo. Nuestra carta se renueva cada semana para ofrecerte lo mejor de la temporada.</p>
-
-        <div class="carta-premium-divider rv" aria-hidden="true">
-          <span></span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
-            <path d="M7 2v20"/>
-            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>
-          </svg>
-          <span></span>
-        </div>
-
-        <button class="carta-premium-cta rv" id="openCartaPdf" aria-label="Abrir visor de carta completa en PDF">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <line x1="16" y1="13" x2="8" y2="13"/>
-            <line x1="16" y1="17" x2="8" y2="17"/>
-            <polyline points="10 9 9 9 8 9"/>
-          </svg>
-          <span class="pdf-btn-text">Ver carta</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Modal Visor PDF -->
-    <div class="pdf-modal-overlay" id="pdfModalOverlay" aria-hidden="true">
-      <div class="pdf-modal-backdrop" id="pdfModalBackdrop"></div>
-      <div class="pdf-modal" role="dialog" aria-modal="true" aria-label="Carta El Palmaret">
-        <div class="pdf-modal-header">
-          <div class="pdf-modal-title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-            </svg>
-            <span>Carta El Palmaret</span>
-          </div>
-          <button class="pdf-modal-close" id="pdfModalClose" aria-label="Cerrar visor de carta">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="18" y1="6" x2="6" y2="18"/>
-              <line x1="6" y1="6" x2="18" y2="18"/>
-            </svg>
-          </button>
-        </div>
-        <div class="pdf-modal-body">
-          <div class="pdf-modal-loading" id="pdfLoading">
-            <div class="pdf-loader-spinner" aria-hidden="true"></div>
-            <span>Cargando carta...</span>
-          </div>
-          <iframe id="pdfFrame" title="Carta El Palmaret PDF" allowfullscreen></iframe>
-        </div>
-        <div class="pdf-modal-footer">
-          <a href="https://drive.google.com/file/d/1QstsmnHnWevrnNsxWaRBqccFnpfxBM0V/view" target="_blank" rel="noopener" class="pdf-modal-download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            <span>Descargar PDF</span>
-          </a>
-          <a href="https://drive.google.com/file/d/1QstsmnHnWevrnNsxWaRBqccFnpfxBM0V/view" target="_blank" rel="noopener" class="pdf-modal-fullscreen">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <polyline points="15 3 21 3 21 9"/>
-              <polyline points="9 21 3 21 3 15"/>
-              <line x1="21" y1="3" x2="14" y2="10"/>
-              <line x1="3" y1="21" x2="10" y2="14"/>
-            </svg>
-            <span>Abrir en Drive</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
     <!-- ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  VISION ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  -->
     <section class="vis-wrap" aria-label="Nuestra visión">
       <div class="vis-glow"></div>
@@ -754,6 +643,7 @@
           <p>Acompáñanos a la mesa. Tanto si vienes a comer con el equipo como a celebrar la victoria, en El Palmaret siempre hay un lugar para ti.</p>
           <div class="il">
             <div class="ir"><strong>Horario</strong><span>Lun–Sáb: 8:00–00:00 | Dom: 8:00–16:00</span></div>
+            <div class="ir"><strong>Teléfono</strong><span><a href="tel:+34633960373" style="color:var(--gold-light);text-decoration:none;font-weight:500;">633 960 373</a></span></div>
             <div class="ir"><strong>Arroces</strong><span>Por encargo · Mínimo 2 personas</span></div>
             <div class="ir"><strong>Grupos</strong><span>Cenas de equipo y eventos a medida</span></div>
           </div>
@@ -804,6 +694,38 @@
           referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </section>
+
+    <!-- ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  PREGUNTAS FRECUENTES (SEO / GEO) ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="faq-inner">
+        <div class="faq-header rv">
+          <div class="ey" style="justify-content:center;">Información práctica</div>
+          <h2 class="st" id="faq-title">Preguntas <em>frecuentes</em></h2>
+        </div>
+        <div class="faq-list rv">
+          <details class="faq-item" open>
+            <summary>¿Hace falta ser socio del club para comer o cenar en El Palmaret?</summary>
+            <div class="faq-answer">No, Restaurante El Palmaret en Carpesa está <strong>abierto a todo el público</strong>. Puedes venir a almorzar, disfrutar de nuestros arroces a leña, cenar en terraza o celebrar comidas de empresa y familiares sin ser socio.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo reservo los Menús de Navidad o una comida de empresa en Valencia?</summary>
+            <div class="faq-answer">Disponemos de <strong>Menú de Navidad (48€, o 59€ con bebida y café)</strong>, <strong>Opción Vegetariana (48€/59€)</strong> y <strong>Menú Infantil (22€/25€)</strong>, además de menús a medida para empresas y equipos. Reserva directamente por <a href="https://wa.me/34633960373" target="_blank" rel="noopener" style="color:var(--gold-light);">WhatsApp (633 960 373)</a> o desde nuestra reserva online.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Hay que encargar las paellas y arroces a leña con antelación?</summary>
+            <div class="faq-answer">La <strong>Paella Valenciana</strong>, el <strong>Arroz de Bogavante</strong>, el <strong>Arroz de Carabineros</strong> y el <strong>Chuletón de vaca frisona (1 kg)</strong> se preparan por encargo (mínimo 2 personas en arroces). Te recomendamos reservar con antelación para garantizar disponibilidad.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cuál es el horario de desayunos, almuerzos y comidas?</summary>
+            <div class="faq-answer">Abrimos de <strong>lunes a sábado de 8:00 a 00:00</strong> y <strong>domingos de 8:00 a 16:00</strong>, ofreciendo desde desayunos y auténtico esmorzaret valenciano hasta comidas de mediodía, menús de fin de semana (28€) y cenas.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Tenéis aparcamiento y terraza en Carpesa?</summary>
+            <div class="faq-answer">Sí, estamos en el <strong>Camino Viejo de Carpesa a Moncada, s/n (46025 Carpesa, Valencia)</strong>, a solo 10 minutos del centro de Valencia, con fácil aparcamiento, amplio jardín y terraza al aire libre.</div>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  FOOTER ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  -->
@@ -811,7 +733,7 @@
     <div class="fg2">
       <div>
         <div class="flogo">
-          <img src="assets/img/logopng.png" alt="Restaurante El Palmaret" width="80" height="80" style="height: 80px; width: auto; display: block;">
+          <img src="assets/img/logo-palmaret.webp" alt="Restaurante El Palmaret" width="160" height="80" style="height: 80px; width: auto; display: block;">
         </div>
         <div class="ftag">Sabor mediterráneo<br>con alma deportiva.</div>
         <a href="https://www.instagram.com/elpalmaret/?hl=es" target="_blank" rel="noopener" class="f-social" aria-label="Síguenos en Instagram" style="color:var(--gold); margin-top:10px; margin-bottom:15px; display:inline-block; text-decoration:none;">
@@ -821,16 +743,16 @@
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
           </svg>@elpalmaret
         </a>
-        <div class="fadr">Complejo Deportivo · Valencia<br><a href="tel:+34633960373" style="color:inherit; text-decoration:none;">633 960 373</a></div>
+        <div class="fadr">Camino Viejo de Carpesa a Moncada, s/n<br>46025 Carpesa, Valencia<br><a href="tel:+34633960373" style="color:inherit; text-decoration:none;">633 960 373</a></div>
       </div>
       <div>
         <div class="fct">Carta</div>
         <ul class="fli">
-          <li><a href="#carta">Tapeo de autor</a></li>
-          <li><a href="#carta">Arroces y brasas</a></li>
-          <li><a href="#carta">La brasa</a></li>
-          <li><a href="#carta">Healthy performance</a></li>
-          <li><a href="#carta">Postres caseros</a></li>
+          <li><a href="carta.html">Ver carta completa</a></li>
+          <li><a href="carta.html#arroces">Arroces y Fideuà</a></li>
+          <li><a href="carta.html#brasas">Carnes a la brasa</a></li>
+          <li><a href="carta.html#navidad">Menús de Navidad</a></li>
+          <li><a href="carta.html#menus">Menú Fin de Semana</a></li>
         </ul>
       </div>
       <div>
@@ -847,9 +769,9 @@
         <div class="fct">Reservas</div>
         <ul class="fli">
           <li><a href="#reserva">Reservar mesa</a></li>
-          <li><a href="#reserva">Grupos</a></li>
+          <li><a href="eventos.html">Eventos y grupos</a></li>
           <li><a href="#ubicacion">Ubicación</a></li>
-          <li><a href="#galeria">Galería</a></li>
+          <li><a href="https://g.page/r/Cay4nfjmtUVWEAE/review" target="_blank" rel="noopener" style="color:var(--gold-light);">★ Dejar reseña</a></li>
         </ul>
       </div>
       <div>
@@ -874,7 +796,7 @@
       <div id="ccMain">
         <div class="cc-heading" id="cookieTitle">Configuración de cookies</div>
         <p class="cc-text" id="cookieText">
-          Utilizamos cookies para asegurar que tengas la mejor experiencia en nuestra web, analizar el tráfico y personalizar el contenido.
+          Utilizamos cookies propias y de terceros para asegurar el funcionamiento de la web y mejorar tu experiencia. Consulta nuestra <a href="cookies.html" style="color:var(--gold-light);text-decoration:underline;">Política de Cookies</a>.
         </p>
         <div class="cc-btns">
           <button class="cc-btn cc-accept" id="cookieAccept">Aceptar todas</button>
@@ -929,559 +851,9 @@
     </div>
   </aside>
 
-  <!-- Script modular nativo -->
-  <script src="assets/js/scripts.js" defer></script>
-
-  <!-- ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  CMS READER ═ ═ ═ ═ ═ ═ ═ ═ ═ ═ ═  -->
-  <script>
-  /* ═══════════════════════════════════════════════════
-     Palmaret CMS Reader — Lee localStorage y JSONBin
-     Muestra pop-up, banner y aviso de horario
-     Sin dependencias. Ejecuta al DOMContentLoaded.
-  ═══════════════════════════════════════════════════ */
-  (function() {
-    const DATA_KEY    = 'palmaret_cms_data';
-    const CLOUD_URL   = 'https://api.restful-api.dev/objects/ff808181a058d43f01a058dd45a70046';
-    const API_KEY_KEY = 'palmaret_api_key';
-    const BIN_ID_KEY  = 'palmaret_bin_id';
-    const POPUP_SEEN  = 'palmaret_popup_seen';
-
-    const CMS_ICONS = {
-      vino: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8M12 15v7M5 3h14c0 4.418-3.134 8-7 8s-7-3.582-7-8z"/></svg>',
-      gastronomia: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2v20M21 15V2a3 3 0 00-3 3M6 2v20M3 2v6a3 3 0 003 3v11M6 2a3 3 0 013 3v3a3 3 0 01-3 3"/></svg>',
-      fuego: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"/></svg>',
-      musica: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM21 16a3 3 0 11-6 0 3 3 0 016 0z"/></svg>',
-      copas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8M12 11v11M20 4L12 11 4 4zM4 4h16"/></svg>',
-      estrella: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-      calendario: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
-      trofeo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4a2 2 0 01-2-2V5a2 2 0 012-2h2M18 9h2a2 2 0 002-2V5a2 2 0 00-2-2h-2M6 3h12v7a6 6 0 01-12 0V3zM9 21h6M12 16v5"/></svg>'
-    };
-
-    const HORARIO_ICONS = {
-      cierre:     '⛔',
-      vacaciones: '🏖️',
-      horario:    '🕐',
-      reforma:    '🔨',
-      fiesta:     '🎊'
-    };
-
-    const DEFAULT_DATA = {
-      popup: {
-        active: false,
-        icon: 'vino',
-        title: '',
-        badge: '',
-        desc: '',
-        btnText: '',
-        link: '',
-        endDate: '',
-        savedAt: ''
-      },
-      banner: {
-        active: false,
-        text: '',
-        color: '#C9A84C',
-        link: ''
-      },
-      cartaPdfUrl: 'https://drive.google.com/file/d/1QstsmnHnWevrnNsxWaRBqccFnpfxBM0V/view',
-      platoDia: {
-        active: false,
-        days: {
-          1: { active: true, title: 'Arroz al horno tradicional a leña', desc: 'Elaborado con costilla ibérica, morcilla de cebolla, panceta y garbanzos.', price: '14,50€', tag: 'A la leña · Tradición', nota: 'Disponible en servicio de mediodía', igLink: '' },
-          2: { active: true, title: 'Arroz meloso de pato y setas a leña', desc: 'Elaborado con arroz bomba D.O. Valencia y leña de naranjo.', price: '14,50€', tag: 'A la leña', nota: 'Disponible en servicio de mediodía', igLink: '' },
-          3: { active: true, title: 'Arroz negro con sepia y alcachofas', desc: 'Arroz bomba D.O. Valencia con tinta de calamar, sepia y alcachofas frescas.', price: '15,50€', tag: 'Arroz de autor', nota: 'Disponible en servicio de mediodía', igLink: '' },
-          4: { active: true, title: 'Paella valenciana tradicional a leña', desc: 'Pollo de corral, conejo, bajoqueta, garrofó y romero fresco recién cortado.', price: '16,00€', tag: '100% Leña de naranjo', nota: 'Disponible en servicio de mediodía', igLink: '' },
-          5: { active: true, title: 'Fideuà de marisco con sepia y gambas', desc: 'Fideo fino tostado con caldo concentrado de pescado de lonja y all i oli suave.', price: '15,00€', tag: 'Especialidad de lonja', nota: 'Disponible en servicio de mediodía', igLink: '' },
-          6: { active: true, title: 'Arroz del señoret con marisco pelado', desc: 'Cigala, gambas y calamar listos para comer sin pelar.', price: '17,00€', tag: 'Fin de semana', nota: 'Disponible en servicio de mediodía', igLink: '' },
-          0: { active: true, title: 'Paella especial de domingo a leña', desc: 'Edición limitada de domingo con los mejores ingredientes de la huerta.', price: '17,50€', tag: 'Especial domingo', nota: 'Disponible en servicio de mediodía', igLink: '' }
-        },
-        savedAt: ''
-      }
-    };
-
-    /* ── Función de fusión profunda resistente a fallos ── */
-    function mergeWithDefaults(parsed) {
-      if (!parsed || typeof parsed !== 'object') {
-        return JSON.parse(JSON.stringify(DEFAULT_DATA));
-      }
-      const result = {
-        ...DEFAULT_DATA,
-        ...parsed,
-        popup: parsed.popup ? { ...DEFAULT_DATA.popup, ...parsed.popup } : JSON.parse(JSON.stringify(DEFAULT_DATA.popup)),
-        banner: parsed.banner ? { ...DEFAULT_DATA.banner, ...parsed.banner } : JSON.parse(JSON.stringify(DEFAULT_DATA.banner)),
-        cartaPdfUrl: (parsed.cartaPdfUrl && typeof parsed.cartaPdfUrl === 'string' && parsed.cartaPdfUrl.trim()) ? parsed.cartaPdfUrl.trim() : DEFAULT_DATA.cartaPdfUrl
-      };
-
-      let daysMerged = JSON.parse(JSON.stringify(DEFAULT_DATA.platoDia.days));
-      if (parsed.platoDia && typeof parsed.platoDia === 'object') {
-        if (parsed.platoDia.days && typeof parsed.platoDia.days === 'object') {
-          Object.keys(DEFAULT_DATA.platoDia.days).forEach(dayKey => {
-            const parsedDay = parsed.platoDia.days[dayKey] || parsed.platoDia.days[Number(dayKey)] || parsed.platoDia.days[String(dayKey)];
-            if (parsedDay) {
-              daysMerged[dayKey] = {
-                ...DEFAULT_DATA.platoDia.days[dayKey],
-                ...parsedDay
-              };
-            }
-          });
-        } else if (parsed.platoDia.title) {
-          const todayIdx = new Date().getDay();
-          daysMerged[todayIdx] = {
-            active: parsed.platoDia.active === true,
-            title: parsed.platoDia.title,
-            desc: parsed.platoDia.desc || '',
-            price: parsed.platoDia.price || '',
-            tag: parsed.platoDia.tag || '',
-            nota: parsed.platoDia.nota || '',
-            igLink: parsed.platoDia.igLink || ''
-          };
-        }
-
-        const isActive = parsed.platoDia.active === true;
-
-        result.platoDia = {
-          ...DEFAULT_DATA.platoDia,
-          ...parsed.platoDia,
-          active: isActive,
-          days: daysMerged
-        };
-      } else {
-        result.platoDia = JSON.parse(JSON.stringify(DEFAULT_DATA.platoDia));
-      }
-
-      return result;
-    }
-
-    /* ── Carga de datos directa desde localStorage con fusión segura ── */
-    function getData() {
-      try {
-        const stored = localStorage.getItem(DATA_KEY);
-        if (stored) {
-          const parsed = JSON.parse(stored);
-          return mergeWithDefaults(parsed);
-        }
-        return JSON.parse(JSON.stringify(DEFAULT_DATA));
-      } catch {
-        return JSON.parse(JSON.stringify(DEFAULT_DATA));
-      }
-    }
-
-    /* ── Comprueba si el pop-up ya expiró ── */
-    function isPopupExpired(popup) {
-      if (!popup.endDate) return false;
-      return new Date(popup.endDate) < new Date();
-    }
-
-    /* ── BANNER ── */
-    function renderBanner(banner) {
-      const el      = document.getElementById('cms-banner');
-      const textEl  = document.getElementById('cms-banner-text');
-      const closeEl = document.getElementById('cms-banner-close');
-      if (!el) return;
-
-      if (!banner || !banner.active || !banner.text || !banner.text.trim()) {
-        el.classList.remove('visible');
-        document.body.classList.remove('cms-banner-on');
-        return;
-      }
-
-      el.style.background = banner.color || '#C9A84C';
-      const hex = (banner.color || '#C9A84C').replace('#','');
-      const r = parseInt(hex.slice(0,2),16), g = parseInt(hex.slice(2,4),16), b = parseInt(hex.slice(4,6),16);
-      const luminance = (0.299*r + 0.587*g + 0.114*b) / 255;
-      el.style.color = luminance > 0.5 ? '#0f2540' : '#EDE8D5';
-
-      if (banner.link) {
-        textEl.innerHTML = `<a href="${banner.link}" target="_blank" rel="noopener">${escapeHtml(banner.text)}</a>`;
-      } else {
-        textEl.textContent = banner.text;
-      }
-
-      el.classList.add('visible');
-      document.body.classList.add('cms-banner-on');
-
-      closeEl.addEventListener('click', () => {
-        el.style.animation = 'bannerIn 0.3s ease reverse forwards';
-        setTimeout(() => {
-          el.classList.remove('visible');
-          document.body.classList.remove('cms-banner-on');
-        }, 280);
-      });
-    }
-
-    /* ── POP-UP ── */
-    function renderPopup(popup) {
-      const overlay = document.getElementById('cms-popup-overlay');
-      if (!popup || popup.active !== true || !popup.title || !popup.title.trim()) {
-        if (overlay) { overlay.classList.remove('visible'); overlay.style.display = 'none'; }
-        return;
-      }
-      if (isPopupExpired(popup)) {
-        if (overlay) { overlay.classList.remove('visible'); overlay.style.display = 'none'; }
-        return;
-      }
-
-      if (!sessionStorage.getItem('palmaret_demo_mode')) {
-        const seenKey = POPUP_SEEN + '_' + (popup.savedAt || '');
-        if (sessionStorage.getItem(seenKey)) return;
-      }
-
-      const closeBtn = document.getElementById('cms-popup-close');
-      const skipBtn  = document.getElementById('cms-popup-skip');
-      const btn      = document.getElementById('cms-popup-btn');
-      const iconWrap = document.getElementById('cms-popup-icon-wrap');
-      if (!overlay) return;
-
-      // Icono vectorial minimalista
-      if (iconWrap) {
-        const iconKey = popup.icon || 'vino';
-        iconWrap.innerHTML = CMS_ICONS[iconKey] || CMS_ICONS.vino;
-      }
-
-      document.getElementById('cms-popup-title-el').textContent = popup.title || '';
-      document.getElementById('cms-popup-badge').textContent = popup.badge || 'Evento especial';
-      document.getElementById('cms-popup-desc').textContent = popup.desc || '';
-      btn.textContent = popup.btnText || 'RESERVAR PLAZA';
-      const formUrl = popup.link || 'https://tally.so/r/jaVPW1';
-      btn.href = formUrl;
-      btn.onclick = function(e) {
-        e.preventDefault();
-        closePopup();
-        if (formUrl === '#reserva') {
-          const el = document.getElementById('reserva');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          openFormModal(formUrl);
-        }
-      };
-
-      // Limpiamos el display:none inline para que el overlay sea visible
-      overlay.style.removeProperty('display');
-      setTimeout(() => {
-        overlay.classList.add('visible');
-        overlay.removeAttribute('aria-hidden');
-        overlay.focus();
-      }, 800);
-
-      function closePopup() {
-        sessionStorage.setItem(seenKey, '1');
-        overlay.classList.remove('visible');
-        overlay.setAttribute('aria-hidden', 'true');
-      }
-
-      closeBtn.addEventListener('click', closePopup);
-      skipBtn.addEventListener('click', closePopup);
-      skipBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') closePopup(); });
-      overlay.addEventListener('click', e => { if (e.target === overlay) closePopup(); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('visible')) closePopup(); });
-    }
-
-    /* ── ABRIR FORMULARIO EN MODAL DIRECTO ── */
-    function openFormModal(url) {
-      const modal   = document.getElementById('cms-form-modal');
-      const iframe  = document.getElementById('cms-form-iframe');
-      const closeBtn= document.getElementById('cms-form-close');
-      if (!modal || !iframe) { window.open(url, '_blank'); return; }
-
-      // Construye la URL de incrustación si es de Tally
-      let embedUrl = url;
-      if (url.includes('tally.so/r/')) {
-        embedUrl = url.replace('tally.so/r/', 'tally.so/embed/') + '?alignLeft=1&hideTitle=1&transparentBackground=1';
-      }
-      iframe.src = embedUrl;
-      modal.classList.add('visible');
-      modal.removeAttribute('aria-hidden');
-
-      function closeForm() {
-        modal.classList.remove('visible');
-        modal.setAttribute('aria-hidden', 'true');
-        iframe.src = 'about:blank';
-      }
-
-      closeBtn.onclick = closeForm;
-      modal.onclick = function(e) { if (e.target === modal) closeForm(); };
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && modal.classList.contains('visible')) closeForm();
-      });
-    }
-
-    /* ── EL PLATO DEL DÍA (MENÚ SEMANAL AUTOMATIZADO) ── */
-    function renderPlatoDia(plato) {
-      const section = document.getElementById('cms-plato-dia-section');
-      if (!section) return;
-
-      if (!plato || plato.active !== true) {
-        section.style.display = 'none';
-        return;
-      }
-
-      // Obtener el día actual de la semana (0 = Domingo, 1 = Lunes, ..., 6 = Sábado)
-      const hoyIndex = new Date().getDay();
-      
-      // Obtener datos del día actual con búsqueda resiliente
-      let diaData = null;
-      if (plato.days && (plato.days[hoyIndex] !== undefined || plato.days[String(hoyIndex)] !== undefined)) {
-        diaData = plato.days[hoyIndex] || plato.days[String(hoyIndex)];
-      } else if (DEFAULT_DATA.platoDia.days && DEFAULT_DATA.platoDia.days[hoyIndex]) {
-        diaData = DEFAULT_DATA.platoDia.days[hoyIndex];
-      } else if (plato.title) {
-        diaData = plato; // soporte retrocompatible
-      }
-
-      if (!diaData || diaData.active === false || !diaData.title || !diaData.title.trim()) {
-        section.style.display = 'none';
-        return;
-      }
-
-      const NOMBRES_DIAS = ['DOMINGO', 'LUNES', 'MARTES', 'MIÉRCOLES', 'JUEVES', 'VIERNES', 'SÁBADO'];
-      const diaTexto = NOMBRES_DIAS[hoyIndex] || 'HOY';
-
-      // Formatear texto de cabecera: "EL PLATO DEL DÍA · MARTES · 1 DE SEPTIEMBRE"
-      let fechaTexto = diaTexto;
-      try {
-        const fechaActual = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
-        fechaTexto = `${diaTexto} · ${fechaActual.toUpperCase()}`;
-      } catch (e) {}
-
-      const eyebrowEl = document.getElementById('cms-plato-eyebrow');
-      if (eyebrowEl) eyebrowEl.textContent = `EL PLATO DEL DÍA · ${fechaTexto}`;
-
-      const titleEl = document.getElementById('cms-plato-title');
-      if (titleEl) titleEl.textContent = diaData.title || '';
-
-      const descEl = document.getElementById('cms-plato-desc');
-      if (descEl) {
-        if (diaData.desc && diaData.desc.trim()) {
-          descEl.textContent = diaData.desc.trim();
-          descEl.style.display = 'block';
-        } else {
-          descEl.textContent = '';
-          descEl.style.display = 'none';
-        }
-      }
-      
-      const tagEl = document.getElementById('cms-plato-tag');
-      if (tagEl) {
-        if (diaData.tag && diaData.tag.trim()) {
-          tagEl.textContent = diaData.tag.trim();
-          tagEl.style.display = 'block';
-        } else {
-          tagEl.textContent = 'Especialidad de la casa';
-          tagEl.style.display = 'block';
-        }
-      }
-
-      const metaEl = document.getElementById('cms-plato-meta');
-      if (metaEl) {
-        if (diaData.nota && diaData.nota.trim()) {
-          metaEl.textContent = diaData.nota.trim();
-          metaEl.style.display = 'block';
-        } else {
-          metaEl.textContent = '';
-          metaEl.style.display = 'none';
-        }
-      }
-
-      const priceEl = document.getElementById('cms-plato-price');
-      if (priceEl) {
-        if (diaData.price && diaData.price.trim()) {
-          priceEl.innerHTML = `${escapeHtml(diaData.price.trim())} <small>/ ración</small>`;
-          priceEl.style.display = 'block';
-        } else {
-          priceEl.style.display = 'none';
-        }
-      }
-
-      const igBtn = document.getElementById('cms-plato-ig-btn');
-      if (igBtn) {
-        if (diaData.igLink && diaData.igLink.trim()) {
-          igBtn.href = diaData.igLink.trim();
-          igBtn.style.display = 'inline-flex';
-        } else {
-          igBtn.style.display = 'none';
-        }
-      }
-
-      section.style.display = 'block';
-    }
-
-    /* ── CARTA PDF ── */
-    function renderCartaPdf(url) {
-      if (!url) return;
-      let viewUrl = url.trim();
-      let previewUrl = viewUrl;
-      const m = viewUrl.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (m && m[1]) {
-        viewUrl = `https://drive.google.com/file/d/${m[1]}/view`;
-        previewUrl = `https://drive.google.com/file/d/${m[1]}/preview`;
-      }
-      const dlBtn = document.querySelector('.pdf-modal-download');
-      if (dlBtn) dlBtn.href = viewUrl;
-      const fsBtn = document.querySelector('.pdf-modal-fullscreen');
-      if (fsBtn) fsBtn.href = viewUrl;
-      const frame = document.getElementById('pdfFrame');
-      if (frame && frame.src && frame.src !== 'about:blank' && frame.dataset.currentPdf !== previewUrl) {
-        frame.dataset.currentPdf = previewUrl;
-        frame.src = previewUrl;
-      }
-    }
-
-    /* ── Utilidad ── */
-    function escapeHtml(str) {
-      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-
-    /* ── MODO DEMOSTRACIÓN PRIVADO (?demo=cms) ── */
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.has('demo')) {
-      if (urlParams.get('demo') === 'off') {
-        sessionStorage.removeItem('palmaret_demo_mode');
-      } else {
-        sessionStorage.setItem('palmaret_demo_mode', 'true');
-      }
-    }
-    const isDemoMode = sessionStorage.getItem('palmaret_demo_mode') === 'true';
-
-    function getEffectiveData(data) {
-      if (!isDemoMode) {
-        // En modo normal de producción: los elementos CMS permanecen fieles a su estado inactivo
-        return data;
-      }
-
-      // En modo demo: si están inactivos, activa ejemplos gastronómicos reales para la venta al cliente
-      const demoData = JSON.parse(JSON.stringify(data));
-
-      if (!demoData.platoDia || !demoData.platoDia.active) {
-        demoData.platoDia = {
-          active: true,
-          days: DEFAULT_DATA.platoDia.days
-        };
-      }
-
-      if (!demoData.popup || !demoData.popup.active || !demoData.popup.title) {
-        demoData.popup = {
-          active: true,
-          icon: 'vino',
-          title: 'Cata Maridaje & Menú de Autor',
-          badge: 'Sábado 14 Sep · 20:30h',
-          desc: 'Menú especial de 5 tiempos maridado con vinos de la tierra. Plazas muy limitadas.',
-          btnText: 'RESERVAR PLAZA',
-          link: '#reserva',
-          endDate: ''
-        };
-      }
-
-      if (!demoData.banner || !demoData.banner.active || !demoData.banner.text) {
-        demoData.banner = {
-          active: true,
-          color: '#C9A84C',
-          text: '✨ Jornadas del Arroz a la Leña este fin de semana · ¡Reserva tu mesa con antelación!',
-          link: '#reserva'
-        };
-      }
-
-      return demoData;
-    }
-
-    function renderDemoBadge() {
-      if (!isDemoMode || document.getElementById('demo-pill-badge')) return;
-      const badge = document.createElement('div');
-      badge.id = 'demo-pill-badge';
-      badge.style.cssText = 'position:fixed;bottom:18px;left:18px;z-index:99999;background:rgba(15,37,64,0.95);border:1px solid #C9A84C;color:#EDE8D5;padding:8px 16px;border-radius:30px;font-family:sans-serif;font-size:12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,0.6);backdrop-filter:blur(10px);letter-spacing:0.04em;';
-      badge.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:#4CAF7D;box-shadow:0 0 8px #4CAF7D;display:inline-block;"></span><span><strong>Modo Demo Privado</strong></span><a href="?demo=off" style="color:#C9A84C;text-decoration:none;font-weight:700;margin-left:6px;padding:2px 8px;background:rgba(201,168,76,0.18);border-radius:4px;" title="Salir del modo demo">✕ Salir</a>';
-      document.body.appendChild(badge);
-    }
-
-    /* ── Init ── */
-    function init(data) {
-      if (!data) return;
-      const effective = getEffectiveData(data);
-      renderBanner(effective.banner);
-      renderPlatoDia(effective.platoDia);
-      renderPopup(effective.popup);
-      renderCartaPdf(effective.cartaPdfUrl);
-      renderDemoBadge();
-    }
-
-    // Carga desde local y escucha cambios en tiempo real (polling + storage event + Cloud API)
-    document.addEventListener('DOMContentLoaded', () => {
-      init(getData());
-
-      // Sincronización en tiempo real desde la nube (Cloud Universal API)
-      async function syncFromCloud() {
-        try {
-          const res = await fetch(CLOUD_URL, { cache: 'no-store' });
-          if (res.ok) {
-            const json = await res.json();
-            const cloudData = (json && json.data) ? json.data : json;
-            if (cloudData && cloudData._lastSave) {
-              const current = getData();
-              if (cloudData._lastSave !== current._lastSave) {
-                localStorage.setItem(DATA_KEY, JSON.stringify(cloudData));
-                Object.keys(sessionStorage).forEach(k => {
-                  if (k.startsWith(POPUP_SEEN)) sessionStorage.removeItem(k);
-                });
-                init(mergeWithDefaults(cloudData));
-              }
-            }
-          }
-        } catch (e) {}
-      }
-
-      // Consulta la nube inmediatamente y cada 2 segundos
-      syncFromCloud();
-      setInterval(syncFromCloud, 2000);
-
-      // POLLING LOCAL: comprueba cada 1.2s si hay cambios guardados en la misma pestaña
-      let lastSaveStamp = localStorage.getItem(DATA_KEY) || '';
-      setInterval(() => {
-        const current = localStorage.getItem(DATA_KEY) || '';
-        if (current !== lastSaveStamp) {
-          lastSaveStamp = current;
-          Object.keys(sessionStorage).forEach(k => {
-            if (k.startsWith(POPUP_SEEN)) sessionStorage.removeItem(k);
-          });
-          init(getData());
-        }
-      }, 1200);
-
-      // Backup: storage event (funciona entre pestañas del mismo navegador)
-      window.addEventListener('storage', (e) => {
-        if (e.key === DATA_KEY) {
-          lastSaveStamp = localStorage.getItem(DATA_KEY) || '';
-          Object.keys(sessionStorage).forEach(k => {
-            if (k.startsWith(POPUP_SEEN)) sessionStorage.removeItem(k);
-          });
-          init(getData());
-        }
-      });
-
-      // Smooth scrolling con compensación exacta de cabecera
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-          const targetId = this.getAttribute('href');
-          if (!targetId || targetId === '#' || targetId.length < 2) return;
-          const targetEl = document.querySelector(targetId);
-          if (targetEl) {
-            e.preventDefault();
-            const navEl = document.getElementById('nav');
-            const navHeight = navEl ? navEl.offsetHeight : 80;
-            const elementPosition = targetEl.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - (navHeight + 10);
-            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-            const navMenu = document.getElementById('navMenu');
-            const hamburger = document.getElementById('hamburger');
-            if (navMenu && navMenu.classList.contains('active')) {
-              navMenu.classList.remove('active');
-              hamburger?.classList.remove('active');
-              hamburger?.setAttribute('aria-expanded', 'false');
-            }
-          }
-        });
-      });
-    });
-  })();
-  </script>
+  <!-- Scripts modulares nativos -->
+  <script src="assets/js/scripts.js?v=20261209c" defer></script>
+  <script src="assets/js/cms-reader.js?v=20261209d" defer></script>
 </body>
 
 </html>

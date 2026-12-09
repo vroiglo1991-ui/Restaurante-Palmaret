@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /backup/
+Disallow: /scripts/
 
 Sitemap: https://elpalmaret.com/sitemap.xml

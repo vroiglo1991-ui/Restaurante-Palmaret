@@ -1,0 +1,19 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Python / caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Archivos temporales y agentes
+.gemini/
+scratch_*
+*.tmp
+*.log

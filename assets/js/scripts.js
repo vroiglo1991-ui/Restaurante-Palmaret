@@ -280,8 +280,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (openCartaPdfBtn) openCartaPdfBtn.addEventListener('click', openPdfModal);
-  if (heroCartaBtn) heroCartaBtn.addEventListener('click', openPdfModal);
-  if (navCartaBtn) navCartaBtn.addEventListener('click', openPdfModal);
   if (pdfBackdrop) pdfBackdrop.addEventListener('click', closePdfModal);
   if (pdfCloseBtn) pdfCloseBtn.addEventListener('click', closePdfModal);
 
@@ -291,12 +289,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  /* ──── 5B. TABS MENÚS DE NAVIDAD (ESTACIONAL) ──── */
+  const xmasTabs = document.querySelectorAll('[data-xmas-tab]');
+  const xmasPanels = document.querySelectorAll('[data-xmas-panel]');
+  if (xmasTabs.length > 0) {
+    xmasTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.xmasTab;
+        xmasTabs.forEach(t => {
+          const active = t.dataset.xmasTab === target;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        xmasPanels.forEach(p => {
+          p.classList.toggle('active', p.dataset.xmasPanel === target);
+        });
+      });
+    });
+  }
+
   /* ──── 6. SISTEMA I18N (ES / EN / VA) ──── */
   const I18N = {
     es: {
+      pageTitle: 'Restaurante El Palmaret | Arroces a Leña y Tapas en Valencia',
       navHome: 'Inicio',
       navExp: 'Experiencia',
       navGal: 'Galería',
+      navEventos: 'Eventos',
       navCarta: 'Carta',
       navReservar: 'Reservar',
       heroEyebrow: 'Restaurante del Club · Valencia',
@@ -305,6 +324,8 @@ document.addEventListener('DOMContentLoaded', () => {
       heroDesc: 'El punto de encuentro donde cada momento se celebra con sabor.',
       heroBtnReserve: 'Reservar mesa',
       heroBtnMenu: 'Ver carta →',
+      heroPublicNote: 'Abierto a todo el público (no hace falta ser socio) · Parking fácil · Comidas de empresa y grupos',
+      tickerItems: ['Desayunos', 'Tapeo de autor', 'Arroces a leña', 'La brasa del tercer tiempo', 'Menú deportistas', 'Cenas de equipo', 'Postres caseros', 'Healthy performance'],
       galleryEyebrow: 'Galería gastronómica',
       galleryTitle: 'Imágenes que <br> <em>saben a algo</em>',
       galleryCats: ['La Brasa', 'Entrantes', 'Arroces', 'Dulces', 'Mar', 'Autor', 'Bar', 'Cocina', 'Huerta', 'Tercer Tiempo'],
@@ -316,6 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
       expP2: 'Desde el crujiente de un buen arroz a leña hasta la delicadeza de nuestras tapas de autor, cada plato está diseñado para ser compartido. Combinamos la agilidad que requiere el entorno deportivo con la pausa y el mimo de un restaurante gourmet.',
       expLabels: ['"Jardín y terraza en el corazón del club"', '"El sabor empieza en la huerta"', '"Un espacio con vistas al club"'],
       parallaxQuote: 'Descubre el entorno. Saborea la huerta.<br><em>Vive la experiencia.</em>',
+      parallaxAttr: 'El Palmaret · Restaurante del Club',
       serviceEyebrow: 'Servicio 360°',
       serviceTitle: 'Del café del amanecer <br> a la <em>cena de celebración</em>',
       serviceDesc: 'Tu energía, nuestro compromiso. Desde el primer café que enciende la mañana hasta el brindis relajado tras un gran esfuerzo, mimamos cada instante para que te sientas como en casa.',
@@ -343,6 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
       reserveDesc: 'Acompáñanos a la mesa. Tanto si vienes a comer con el equipo como a celebrar la victoria, en El Palmaret siempre hay un lugar para ti.',
       infoSchedule: 'Horario',
       infoScheduleVal: 'Lun–Sáb: 8:00–00:00 | Dom: 8:00–16:00',
+      infoPhone: 'Teléfono',
       infoRice: 'Arroces',
       infoRiceVal: 'Por encargo · Mínimo 2 personas',
       infoGroups: 'Grupos',
@@ -352,22 +375,54 @@ document.addEventListener('DOMContentLoaded', () => {
       labelConfirmation: 'La reserva queda supeditada a la confirmación vía WhatsApp o web.',
       mapTitle: '¿Cómo llegar?',
       mapSub: 'El Palmaret | <em>Restaurante</em>',
+      mapAddr: 'Camino Viejo de Carpesa a Moncada, s/n, 46025 Valencia',
+      faqEyebrow: 'Información práctica',
+      faqTitle: 'Preguntas <em>frecuentes</em>',
+      faqQuestions: [
+        '¿Hace falta ser socio del club para comer o cenar en El Palmaret?',
+        '¿Cómo reservo los Menús de Navidad o una comida de empresa en Valencia?',
+        '¿Hay que encargar las paellas y arroces a leña con antelación?',
+        '¿Cuál es el horario de desayunos, almuerzos y comidas?',
+        '¿Tenéis aparcamiento y terraza en Carpesa?'
+      ],
+      faqAnswers: [
+        'No, Restaurante El Palmaret en Carpesa está <strong>abierto a todo el público</strong>. Puedes venir a almorzar, disfrutar de nuestros arroces a leña, cenar en terraza o celebrar comidas de empresa y familiares sin ser socio.',
+        'Disponemos de <strong>Menú de Navidad (48€, o 59€ con bebida y café)</strong>, <strong>Opción Vegetariana (48€/59€)</strong> y <strong>Menú Infantil (22€/25€)</strong>, además de menús a medida para empresas y equipos. Reserva directamente por <a href="https://wa.me/34633960373" target="_blank" rel="noopener" style="color:var(--gold-light);">WhatsApp (633 960 373)</a> o desde nuestra reserva online.',
+        'La <strong>Paella Valenciana</strong>, el <strong>Arroz de Bogavante</strong>, el <strong>Arroz de Carabineros</strong> y el <strong>Chuletón de vaca frisona (1 kg)</strong> se preparan por encargo (mínimo 2 personas en arroces). Te recomendamos reservar con antelación para garantizar disponibilidad.',
+        'Abrimos de <strong>lunes a sábado de 8:00 a 00:00</strong> y <strong>domingos de 8:00 a 16:00</strong>, ofreciendo desde desayunos y auténtico esmorzaret valenciano hasta comidas de mediodía, menús de fin de semana (28€) y cenas.',
+        'Sí, estamos en el <strong>Camino Viejo de Carpesa a Moncada, s/n (46025 Carpesa, Valencia)</strong>, a solo 10 minutos del centro de Valencia, con fácil aparcamiento, amplio jardín y terraza al aire libre.'
+      ],
       footerTag: 'Sabor mediterráneo<br>con alma deportiva.',
-      footerAddr: 'Complejo Deportivo · Valencia<br><a href="tel:+34633960373" style="color:inherit; text-decoration:none;">633 960 373</a>',
+      footerAddr: 'Camino Viejo de Carpesa a Moncada, s/n<br>46025 Carpesa, Valencia<br><a href="tel:+34633960373" style="color:inherit; text-decoration:none;">633 960 373</a>',
       footerHeadings: ['Carta', 'Servicios', 'Reservas', 'Legales'],
-      footerMenu: ['Tapeo de autor', 'Arroces y brasas', 'La brasa', 'Healthy performance', 'Postres caseros'],
+      footerMenu: ['Ver carta completa', 'Arroces y Fideuà', 'Carnes a la brasa', 'Menús de Navidad', 'Menú Fin de Semana'],
       footerServices: ['Desayunos', 'Menú ejecutivo', 'Menú deportistas', 'Cenas de equipo', 'Eventos a medida'],
-      footerReservas: ['Reservar mesa', 'Grupos', 'Ubicación', 'Galería'],
+      footerReservas: ['Reservar mesa', 'Eventos y grupos', 'Ubicación', '★ Dejar reseña'],
       footerLegal: ['Aviso Legal', 'Política de Privacidad', 'Política de Cookies'],
       footerCopy: '© 2026 El Palmaret — Todos los derechos reservados',
       footerMotto: 'Una historia que se cocina a fuego lento',
       cookieTitle: 'Configuración de cookies',
-      cookieText: 'Utilizamos cookies para asegurar que tengas la mejor experiencia en nuestra web, analizar el tráfico y personalizar el contenido.'
+      cookieText: 'Utilizamos cookies propias y de terceros para asegurar el funcionamiento de la web y mejorar tu experiencia. Consulta nuestra <a href="cookies.html" style="color:var(--gold-light);text-decoration:underline;">Política de Cookies</a>.',
+      cookieAccept: 'Aceptar todas',
+      cookieReject: 'Rechazar todas',
+      cookieSettings: 'Gestionar preferencias',
+      cookieBack: '← Volver',
+      cookiePrefsTitle: 'Mis preferencias',
+      cookiePrefsSub: 'Activa o desactiva cada categoría según tus preferencias.',
+      cookieCatTitles: ['Cookies Técnicas', 'Cookies Analíticas', 'Cookies de Marketing'],
+      cookieCatDescs: [
+        'Necesarias para el funcionamiento de la web. No se pueden desactivar.',
+        'Nos ayudan a entender cómo se usa la web para mejorarla.',
+        'Permiten mostrarte contenido y publicidad relevante.'
+      ],
+      cookieSave: 'Guardar mis preferencias'
     },
     en: {
+      pageTitle: 'El Palmaret Restaurant | Wood-Fired Rice & Tapas in Valencia',
       navHome: 'Home',
       navExp: 'Experience',
       navGal: 'Gallery',
+      navEventos: 'Events',
       navCarta: 'Menu',
       navReservar: 'Book',
       heroEyebrow: 'Club Restaurant · Valencia',
@@ -376,6 +431,8 @@ document.addEventListener('DOMContentLoaded', () => {
       heroDesc: 'The meeting point where every moment is celebrated with flavor.',
       heroBtnReserve: 'Book a table',
       heroBtnMenu: 'See menu →',
+      heroPublicNote: 'Open to the general public (no membership required) · Easy parking · Corporate lunches & groups',
+      tickerItems: ['Breakfast', 'Signature tapas', 'Wood-fired rice', 'Third time grill', 'Athlete menu', 'Team dinners', 'Homemade desserts', 'Healthy performance'],
       galleryEyebrow: 'Gastronomic gallery',
       galleryTitle: 'Images that <br> <em>taste like something</em>',
       galleryCats: ['The Grill', 'Starters', 'Rice Dishes', 'Desserts', 'Sea', 'Signature', 'Bar', 'Kitchen', 'Orchard', 'Third Time'],
@@ -387,6 +444,7 @@ document.addEventListener('DOMContentLoaded', () => {
       expP2: 'From the crunch of a proper wood-fired rice to the delicacy of our signature tapas, every dish is crafted to be shared.',
       expLabels: ['"Garden and terrace in the heart of the club"', '"Flavor begins in the orchard"', '"A space overlooking the club"'],
       parallaxQuote: 'Discover the surroundings. Taste the garden.<br><em>Live the experience.</em>',
+      parallaxAttr: 'El Palmaret · Club Restaurant',
       serviceEyebrow: '360° Service',
       serviceTitle: 'From sunrise coffee <br> to the <em>celebration dinner</em>',
       serviceDesc: 'Your energy, our commitment. From the first morning coffee to the relaxed toast after a big match, we craft every moment to make you feel right at home.',
@@ -414,6 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
       reserveDesc: 'Join us at the table. Whether you come with the team or to celebrate a victory, there is always a place for you at El Palmaret.',
       infoSchedule: 'Schedule',
       infoScheduleVal: 'Mon–Sat: 8:00–00:00 | Sun: 8:00–16:00',
+      infoPhone: 'Phone',
       infoRice: 'Rice dishes',
       infoRiceVal: 'By order · Minimum 2 people',
       infoGroups: 'Groups',
@@ -423,30 +482,64 @@ document.addEventListener('DOMContentLoaded', () => {
       labelConfirmation: 'Reservation is subject to confirmation via WhatsApp or web.',
       mapTitle: 'How to find us?',
       mapSub: 'El Palmaret | <em>Restaurant</em>',
+      mapAddr: 'Camino Viejo de Carpesa a Moncada, s/n, 46025 Carpesa, Valencia',
+      faqEyebrow: 'Practical information',
+      faqTitle: 'Frequently asked <em>questions</em>',
+      faqQuestions: [
+        'Do I need to be a club member to eat or dine at El Palmaret?',
+        'How do I book the Christmas Menus or a corporate lunch in Valencia?',
+        'Do wood-fired paellas and rice dishes need to be ordered in advance?',
+        'What are your opening hours for breakfast, brunch and lunch?',
+        'Do you have parking and an outdoor terrace in Carpesa?'
+      ],
+      faqAnswers: [
+        'No, El Palmaret Restaurant in Carpesa is <strong>open to everyone</strong>. You are welcome to come for breakfast, wood-fired paella, terrace dinners, corporate lunches or family celebrations without being a club member.',
+        'We offer a <strong>Christmas Menu (€48, or €59 with drinks and coffee)</strong>, a <strong>Vegetarian Option (€48/€59)</strong> and a <strong>Kids Christmas Menu (€22/€25)</strong>, plus tailored menus for companies and teams. Book directly via <a href="https://wa.me/34633960373" target="_blank" rel="noopener" style="color:var(--gold-light);">WhatsApp (+34 633 960 373)</a> or online.',
+        '<strong>Valencian Paella</strong>, <strong>Lobster Rice</strong>, <strong>Scarlet Prawn Rice</strong> and the <strong>1 kg Galician Ribeye Steak</strong> are prepared to order (minimum 2 people for rice dishes). We recommend booking in advance to guarantee availability.',
+        'We are open <strong>Monday to Saturday from 8:00 to 00:00</strong> and <strong>Sundays from 8:00 to 16:00</strong>, serving everything from morning coffee and traditional Valencian esmorzaret to midday rice dishes, weekend menus (€28) and dinners.',
+        'Yes, we are located at <strong>Camino Viejo de Carpesa a Moncada, s/n (46025 Carpesa, Valencia)</strong>, just 10 minutes from central Valencia, with easy parking, a spacious garden and an open-air terrace.'
+      ],
       footerTag: 'Mediterranean flavor<br>with a sporting soul.',
-      footerAddr: 'Sports Complex · Valencia<br><a href="tel:+34633960373" style="color:inherit; text-decoration:none;">633 960 373</a>',
+      footerAddr: 'Camino Viejo de Carpesa a Moncada, s/n<br>46025 Carpesa, Valencia<br><a href="tel:+34633960373" style="color:inherit; text-decoration:none;">633 960 373</a>',
       footerHeadings: ['Menu', 'Services', 'Reservations', 'Legal'],
-      footerMenu: ['Signature tapas', 'Rice & grill', 'The grill', 'Healthy performance', 'Homemade desserts'],
+      footerMenu: ['Full digital menu', 'Rice & Fideuà', 'Grilled meats', 'Christmas Menus', 'Weekend Menu'],
       footerServices: ['Breakfast', 'Executive menu', 'Sports menu', 'Team dinners', 'Tailor-made events'],
-      footerReservas: ['Book a table', 'Groups', 'Location', 'Gallery'],
+      footerReservas: ['Book a table', 'Events & groups', 'Location', '★ Leave a review'],
       footerLegal: ['Legal Notice', 'Privacy Policy', 'Cookie Policy'],
       footerCopy: '© 2026 El Palmaret — All rights reserved',
       footerMotto: 'A story cooked slowly',
       cookieTitle: 'Cookie Settings',
-      cookieText: 'We use cookies to ensure you get the best experience on our website, analyze traffic and personalize content.'
+      cookieText: 'We use own and third-party cookies to ensure the website works properly and improve your experience. Read our <a href="cookies.html" style="color:var(--gold-light);text-decoration:underline;">Cookie Policy</a>.',
+      cookieAccept: 'Accept all',
+      cookieReject: 'Reject all',
+      cookieSettings: 'Manage preferences',
+      cookieBack: '← Back',
+      cookiePrefsTitle: 'My preferences',
+      cookiePrefsSub: 'Enable or disable each category according to your preferences.',
+      cookieCatTitles: ['Technical Cookies', 'Analytics Cookies', 'Marketing Cookies'],
+      cookieCatDescs: [
+        'Necessary for the website to function properly. Cannot be disabled.',
+        'Help us understand how visitors use the website so we can improve it.',
+        'Allow us to show you relevant content and offers.'
+      ],
+      cookieSave: 'Save my preferences'
     },
     va: {
+      pageTitle: 'Restaurant El Palmaret | Arrossos a Llenya i Tapes a València',
       navHome: 'Inici',
       navExp: 'Experiència',
       navGal: 'Galeria',
+      navEventos: 'Esdeveniments',
       navCarta: 'Carta',
       navReservar: 'Reservar',
       heroEyebrow: 'Restaurant del Club · València',
       heroTitle: 'El millor <em>tercer temps</em> de València.',
       heroSub: 'Gastronomia mediterrània · Arrosseria · Esmorzars',
-      heroDesc: 'El punt de trobada on cada moment es celebra amb sabor.',
+      heroDesc: 'El punt de trobada on cada moment se celebra amb sabor.',
       heroBtnReserve: 'Reservar taula',
       heroBtnMenu: 'Veure carta →',
+      heroPublicNote: 'Obert a tot el públic (no cal ser soci) · Fàcil aparcament · Dinars d\'empresa i grups',
+      tickerItems: ['Desdejunis', 'Tapeig d\'autor', 'Arrossos a llenya', 'La brasa del tercer temps', 'Menú esportistes', 'Sopars d\'equip', 'Postres casolans', 'Healthy performance'],
       galleryEyebrow: 'Galeria gastronòmica',
       galleryTitle: 'Imatges que <br> <em>saben a alguna cosa</em>',
       galleryCats: ['La Brasa', 'Entrants', 'Arrossos', 'Dolços', 'Mar', 'Autor', 'Bar', 'Cuina', 'Horta', 'Tercer Temps'],
@@ -458,6 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
       expP2: 'Des del cruixent d\'un bon arròs a llenya fins a la delicadesa de les nostres tapes d\'autor, cada plat està pensat per a compartir.',
       expLabels: ['"Jardí i terrassa al cor del club"', '"El sabor comença a l\'horta"', '"Un espai amb vistes al club"'],
       parallaxQuote: 'Descobreix l\'entorn. Assaboreix l\'horta.<br><em>Viu l\'experiència.</em>',
+      parallaxAttr: 'El Palmaret · Restaurant del Club',
       serviceEyebrow: 'Servei 360°',
       serviceTitle: 'Del café de l\'alba <br> al <em>sopar de celebració</em>',
       serviceDesc: 'La teua energia, el nostre compromís. Des del primer café que desperta el matí fins al brindis relaxat després d\'un gran esforç, mimem cada instant perquè et sentes com a casa.',
@@ -485,6 +579,7 @@ document.addEventListener('DOMContentLoaded', () => {
       reserveDesc: 'Acompanya\'ns a la taula. Tant si vens a dinar amb l\'equip com a celebrar la victòria, en El Palmaret sempre hi ha un lloc per a tu.',
       infoSchedule: 'Horari',
       infoScheduleVal: 'Dill–Dis: 8:00–00:00 | Diu: 8:00–16:00',
+      infoPhone: 'Telèfon',
       infoRice: 'Arrossos',
       infoRiceVal: 'Per encàrrec · Mínim 2 persones',
       infoGroups: 'Grups',
@@ -494,17 +589,47 @@ document.addEventListener('DOMContentLoaded', () => {
       labelConfirmation: 'La reserva queda supeditada a la confirmació via WhatsApp o web.',
       mapTitle: 'Com arribar?',
       mapSub: 'El Palmaret | <em>Restaurant</em>',
+      mapAddr: 'Camí Vell de Carpesa a Montcada, s/n, 46025 Carpesa, València',
+      faqEyebrow: 'Informació pràctica',
+      faqTitle: 'Preguntes <em>freqüents</em>',
+      faqQuestions: [
+        'Cal ser soci del club per a dinar o sopar en El Palmaret?',
+        'Com reserve els Menús de Nadal o un dinar d\'empresa a València?',
+        'Cal encarregar les paelles i arrossos a llenya amb antelació?',
+        'Quin és l\'horari de desdejunis, esmorzars i dinars?',
+        'Teniu aparcament i terrassa a Carpesa?'
+      ],
+      faqAnswers: [
+        'No, Restaurant El Palmaret a Carpesa està <strong>obert a tot el públic</strong>. Pots vindre a esmorzar, gaudir dels nostres arrossos a llenya, sopar en terrassa o celebrar dinars d\'empresa i familiars sense ser soci.',
+        'Disposem de <strong>Menú de Nadal (48€, o 59€ amb beguda i café)</strong>, <strong>Opció Vegetariana (48€/59€)</strong> i <strong>Menú Infantil (22€/25€)</strong>, a més de menús a mida per a empreses i equips. Reserva directament per <a href="https://wa.me/34633960373" target="_blank" rel="noopener" style="color:var(--gold-light);">WhatsApp (633 960 373)</a> o des de la nostra reserva online.',
+        'La <strong>Paella Valenciana</strong>, l\'<strong>Arròs de Llamàntol</strong>, l\'<strong>Arròs de Carrabiners</strong> i el <strong>Txuleton de vaca frisona (1 kg)</strong> es preparen per encàrrec (mínim 2 persones en arrossos). Et recomanem reservar amb antelació per a garantir disponibilitat.',
+        'Obrim de <strong>dilluns a dissabte de 8:00 a 00:00</strong> i <strong>diumenges de 8:00 a 16:00</strong>, oferint des de desdejunis i autèntic esmorzaret valencià fins a dinars de migdia, menús de cap de setmana (28€) i sopars.',
+        'Sí, estem al <strong>Camí Vell de Carpesa a Montcada, s/n (46025 Carpesa, València)</strong>, a només 10 minuts del centre de València, amb fàcil aparcament, ampli jardí i terrassa a l\'aire lliure.'
+      ],
       footerTag: 'Sabor mediterrani<br>amb ànima esportiva.',
-      footerAddr: 'Complex Esportiu · València<br><a href="tel:+34633960373" style="color:inherit; text-decoration:none;">633 960 373</a>',
+      footerAddr: 'Camí Vell de Carpesa a Montcada, s/n<br>46025 Carpesa, València<br><a href="tel:+34633960373" style="color:inherit; text-decoration:none;">633 960 373</a>',
       footerHeadings: ['Carta', 'Serveis', 'Reserves', 'Legals'],
-      footerMenu: ['Tapeig d\'autor', 'Arrossos i brases', 'La brasa', 'Healthy performance', 'Postres casolans'],
+      footerMenu: ['Veure carta completa', 'Arrossos i Fideuà', 'Carns a la brasa', 'Menús de Nadal', 'Menú Cap de Setmana'],
       footerServices: ['Desdejunis', 'Menú executiu', 'Menú esportistes', 'Sopars d\'equip', 'Esdeveniments a mida'],
-      footerReservas: ['Reservar taula', 'Grups', 'Ubicació', 'Galeria'],
+      footerReservas: ['Reservar taula', 'Esdeveniments i grups', 'Ubicació', '★ Deixar ressenya'],
       footerLegal: ['Avís Legal', 'Política de Privacitat', 'Política de Cookies'],
       footerCopy: '© 2026 El Palmaret — Tots els drets reservats',
       footerMotto: 'Una història que es cuina a foc lent',
       cookieTitle: 'Configuració de cookies',
-      cookieText: 'Utilitzem cookies per a assegurar que tingues la millor experiència en la nostra web, analitzar el tràfic i personalitzar el contingut.'
+      cookieText: 'Utilitzem cookies pròpies i de tercers per a assegurar el funcionament de la web i millorar la teua experiència. Consulta la nostra <a href="cookies.html" style="color:var(--gold-light);text-decoration:underline;">Política de Cookies</a>.',
+      cookieAccept: 'Acceptar totes',
+      cookieReject: 'Rebutjar totes',
+      cookieSettings: 'Gestionar preferències',
+      cookieBack: '← Tornar',
+      cookiePrefsTitle: 'Les meues preferències',
+      cookiePrefsSub: 'Activa o desactiva cada categoria segons les teues preferències.',
+      cookieCatTitles: ['Cookies Tècniques', 'Cookies Analítiques', 'Cookies de Màrqueting'],
+      cookieCatDescs: [
+        'Necessàries per al funcionament de la web. No es poden desactivar.',
+        'Ens ajuden a entendre com s\'usa la web per a millorar-la.',
+        'Permeten mostrar-te contingut i publicitat rellevant.'
+      ],
+      cookieSave: 'Guardar les meues preferències'
     }
   };
 
@@ -539,9 +664,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const dict = I18N[lang];
+    if (dict.pageTitle) document.title = dict.pageTitle;
     setElText('#navHomeLink', dict.navHome);
     setElText('#navExpLink', dict.navExp);
     setElText('#navGalLink', dict.navGal);
+    setElText('#navEventosLink', dict.navEventos);
     setElText('#navCartaBtn', dict.navCarta);
     setElText('#navReservaLink', dict.navReservar);
 
@@ -551,6 +678,19 @@ document.addEventListener('DOMContentLoaded', () => {
     setElText('.hdes', dict.heroDesc);
     setElText('.hact .bp', dict.heroBtnReserve);
     setElText('.hact .bg', dict.heroBtnMenu);
+    setElText('.hero-public-note', dict.heroPublicNote);
+
+    // Ticker (preservar icono SVG interno)
+    if (dict.tickerItems) {
+      document.querySelectorAll('.tki').forEach((el, idx) => {
+        const iconSpan = el.querySelector('.tkd');
+        const label = dict.tickerItems[idx];
+        if (label != null) {
+          el.textContent = label + ' ';
+          if (iconSpan) el.appendChild(iconSpan);
+        }
+      });
+    }
 
     // Galería gastronómica
     setElText('#galeria .g-eyebrow', dict.galleryEyebrow);
@@ -566,6 +706,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setElText('#experiencia .et p:nth-of-type(2)', dict.expP2);
     setElList('#experiencia .lc-label p', dict.expLabels);
     setElText('.pq-text', dict.parallaxQuote, true);
+    setElText('.pq-attr', dict.parallaxAttr);
 
     // Servicios
     setElText('#servicio .ey', dict.serviceEyebrow);
@@ -594,10 +735,11 @@ document.addEventListener('DOMContentLoaded', () => {
     setElText('#reserva .rl p', dict.reserveDesc);
     setElText('#reserva .il .ir:nth-child(1) strong', dict.infoSchedule);
     setElText('#reserva .il .ir:nth-child(1) span', dict.infoScheduleVal);
-    setElText('#reserva .il .ir:nth-child(2) strong', dict.infoRice);
-    setElText('#reserva .il .ir:nth-child(2) span', dict.infoRiceVal);
-    setElText('#reserva .il .ir:nth-child(3) strong', dict.infoGroups);
-    setElText('#reserva .il .ir:nth-child(3) span', dict.infoGroupsVal);
+    setElText('#reserva .il .ir:nth-child(2) strong', dict.infoPhone);
+    setElText('#reserva .il .ir:nth-child(3) strong', dict.infoRice);
+    setElText('#reserva .il .ir:nth-child(3) span', dict.infoRiceVal);
+    setElText('#reserva .il .ir:nth-child(4) strong', dict.infoGroups);
+    setElText('#reserva .il .ir:nth-child(4) span', dict.infoGroupsVal);
 
     setElText('#btnWhatsappReserva .rs-ch-name', dict.btnWhatsapp);
     setElText('#btnWebReserva .rs-ch-name', dict.btnWeb);
@@ -606,6 +748,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Ubicación
     setElText('#ubicacion .ey', dict.mapTitle);
     setElText('#ubicacion .map-title', dict.mapSub, true);
+    setElText('#ubicacion .map-sub', dict.mapAddr);
+
+    // FAQ
+    setElText('#faq .ey', dict.faqEyebrow);
+    setElText('#faq-title', dict.faqTitle, true);
+    setElList('#faq .faq-item summary', dict.faqQuestions);
+    if (dict.faqAnswers) {
+      document.querySelectorAll('#faq .faq-answer').forEach((el, idx) => {
+        if (dict.faqAnswers[idx] != null) el.innerHTML = dict.faqAnswers[idx];
+      });
+    }
 
     // Footer
     setElText('.ftag', dict.footerTag, true);
@@ -620,7 +773,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Cookies
     setElText('#cookieTitle', dict.cookieTitle);
-    setElText('#cookieText', dict.cookieText);
+    setElText('#cookieText', dict.cookieText, true);
+    setElText('#cookieAccept', dict.cookieAccept);
+    setElText('#cookieReject', dict.cookieReject);
+    setElText('#cookieSettings', dict.cookieSettings);
+    setElText('#ccBack', dict.cookieBack);
+    setElText('#ccPanel .cc-heading', dict.cookiePrefsTitle);
+    setElText('#ccPanel .cc-text', dict.cookiePrefsSub);
+    setElList('#ccPanel .cc-toggle-info strong', dict.cookieCatTitles);
+    setElList('#ccPanel .cc-toggle-info span', dict.cookieCatDescs);
+    setElText('#ccSave', dict.cookieSave);
   }
 
   langButtons.forEach(btn => {
@@ -721,10 +883,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // No se necesita Lenis ni ninguna librería de scroll.
 });
 
-/* ──── 10. OCULTAR LOADER ──── */
-window.addEventListener('load', () => {
+/* ──── 10. OCULTAR LOADER (Rápido para Core Web Vitals / LCP) ──── */
+document.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => {
     const loader = document.getElementById('loader');
     if (loader) loader.classList.add('hide');
-  }, 900);
+  }, 150);
 });

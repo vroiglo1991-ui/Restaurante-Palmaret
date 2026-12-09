@@ -1,0 +1,358 @@
+/* ══════════════════════════════════════════════════════
+   eventos-page.css — Agenda y Eventos · El Palmaret
+   Diseño editorial navy, crema y oro (coherente con Home y Carta)
+══════════════════════════════════════════════════════ */
+
+.ev-body {
+  background: #0a1829;
+  color: var(--cream);
+  min-height: 100vh;
+}
+
+/* ── HERO COMPACTO ── */
+.ev-hero {
+  text-align: center;
+  padding: 3.5rem 1.5rem 2.75rem;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(201, 168, 76, 0.12) 0%, transparent 65%),
+    #0a1829;
+  border-bottom: 1px solid rgba(237, 232, 213, 0.08);
+}
+
+.ev-hero-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.ev-eyebrow {
+  font-family: var(--fc);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+
+.ev-title {
+  font-family: var(--fd);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 0.85rem;
+}
+
+.ev-title em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.ev-sub {
+  font-size: 0.98rem;
+  font-weight: 300;
+  color: rgba(237, 232, 213, 0.65);
+  line-height: 1.7;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* ── PRÓXIMO EVENTO DESTACADO ── */
+.ev-featured {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+}
+
+.ev-feat-card {
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) 1fr;
+  gap: 2.75rem;
+  align-items: center;
+  background: linear-gradient(160deg, rgba(18, 40, 68, 0.62) 0%, rgba(9, 22, 38, 0.95) 100%);
+  border: 1px solid rgba(201, 168, 76, 0.34);
+  padding: 2.25rem;
+  position: relative;
+}
+
+.ev-feat-poster {
+  position: relative;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  overflow: hidden;
+  background: #071220;
+}
+
+.ev-feat-poster img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ev-feat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--fc);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.45);
+  padding-bottom: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.ev-feat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4CAF7D;
+  box-shadow: 0 0 8px rgba(76, 175, 125, 0.8);
+}
+
+.ev-feat-name {
+  font-family: var(--fd);
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 500;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 0.6rem;
+}
+
+.ev-feat-name em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.ev-feat-quote {
+  font-family: var(--fd);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: rgba(237, 232, 213, 0.78);
+  margin-bottom: 1.5rem;
+  line-height: 1.45;
+}
+
+.ev-details-list {
+  list-style: none;
+  border-top: 1px solid rgba(237, 232, 213, 0.10);
+  margin-bottom: 1.85rem;
+}
+
+.ev-details-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid rgba(237, 232, 213, 0.10);
+  font-size: 0.94rem;
+  color: rgba(237, 232, 213, 0.88);
+}
+
+.ev-details-list strong {
+  font-family: var(--fc);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  min-width: 112px;
+  flex-shrink: 0;
+}
+
+.ev-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.ev-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--gold);
+  color: #081423;
+  padding: 0.88rem 1.75rem;
+  font-family: var(--fc);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ev-btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+.ev-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  padding: 0.85rem 1.5rem;
+  font-family: var(--fc);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.ev-btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+/* ── TIPOS DE EVENTOS & TRAYECTORIA ── */
+.ev-showcase {
+  background: #081424;
+  border-top: 1px solid rgba(237, 232, 213, 0.08);
+  border-bottom: 1px solid rgba(237, 232, 213, 0.08);
+  padding: 4.5rem 1.5rem;
+}
+
+.ev-showcase-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.ev-section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3rem;
+}
+
+.ev-section-title {
+  font-family: var(--fd);
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 0.7rem;
+}
+
+.ev-section-title em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.ev-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.ev-type-card {
+  background: rgba(15, 37, 64, 0.45);
+  border: 1px solid rgba(201, 168, 76, 0.18);
+  padding: 2rem 1.65rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.ev-type-card:hover {
+  border-color: rgba(201, 168, 76, 0.45);
+  transform: translateY(-2px);
+}
+
+.ev-type-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--gold);
+  margin-bottom: 1.1rem;
+  opacity: 0.88;
+}
+
+.ev-type-card h3 {
+  font-family: var(--fd);
+  font-size: 1.48rem;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 0.55rem;
+  line-height: 1.2;
+}
+
+.ev-type-card p {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: rgba(237, 232, 213, 0.66);
+  line-height: 1.65;
+}
+
+/* ── CTA ORGANIZAR EVENTO ── */
+.ev-cta-band {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+}
+
+.ev-cta-box {
+  border: 1px solid rgba(201, 168, 76, 0.26);
+  background: linear-gradient(180deg, rgba(16, 36, 61, 0.5) 0%, rgba(10, 24, 41, 0.92) 100%);
+  padding: 3rem 2rem;
+}
+
+.ev-cta-box h2 {
+  font-family: var(--fd);
+  font-size: clamp(1.85rem, 4vw, 2.7rem);
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 0.7rem;
+}
+
+.ev-cta-box h2 em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.ev-cta-box p {
+  font-size: 0.95rem;
+  color: rgba(237, 232, 213, 0.66);
+  max-width: 580px;
+  margin: 0 auto 2rem;
+  line-height: 1.7;
+}
+
+.ev-cta-box .ev-actions {
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  .ev-feat-card {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 1.4rem;
+  }
+
+  .ev-feat-poster {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .ev-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ev-details-list li {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .ev-actions {
+    flex-direction: column;
+  }
+
+  .ev-btn-primary,
+  .ev-btn-outline {
+    width: 100%;
+  }
+}
