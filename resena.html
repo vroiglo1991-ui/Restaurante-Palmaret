@@ -5,10 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Valora tu experiencia | Restaurante El Palmaret</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="refresh" content="0; url=https://g.page/r/Cay4nfjmtUVWEAE/review">
+  <meta http-equiv="refresh" content="1; url=https://g.page/r/Cay4nfjmtUVWEAE/review">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+
+  <!-- Google Analytics 4 (G-VBFS3BJW7T) + Consent Mode v2 -->
+  <script src="assets/js/analytics.js?v=20261214"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VBFS3BJW7T"></script>
   <script>
-    window.location.replace('https://g.page/r/Cay4nfjmtUVWEAE/review');
+    (function () {
+      const target = 'https://g.page/r/Cay4nfjmtUVWEAE/review';
+      let redirected = false;
+      function go() {
+        if (redirected) return;
+        redirected = true;
+        window.location.replace(target);
+      }
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'qr_resena_scan', {
+          source_page: '/resena',
+          event_callback: go
+        });
+      }
+      setTimeout(go, 450);
+    })();
   </script>
   <style>
     body {

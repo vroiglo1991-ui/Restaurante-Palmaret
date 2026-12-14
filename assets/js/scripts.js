@@ -808,6 +808,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const closeConsent = (val) => {
     localStorage.setItem('palmaretCookieConsent', val);
+    if (typeof window.updatePalmaretConsent === 'function') {
+      const granted = val === 'true';
+      window.updatePalmaretConsent(granted, granted);
+    }
     if (consentEl) consentEl.classList.remove('show');
   };
 
@@ -835,6 +839,9 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem('palmaretCookieConsent', 'custom');
       localStorage.setItem('palmaretCookieAnalytics', analytics);
       localStorage.setItem('palmaretCookieMarketing', marketing);
+      if (typeof window.updatePalmaretConsent === 'function') {
+        window.updatePalmaretConsent(analytics === 'true', marketing === 'true');
+      }
       if (consentEl) consentEl.classList.remove('show');
     });
   }
